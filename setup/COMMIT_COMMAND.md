@@ -1,9 +1,7 @@
-Use the `commit-progression-changelog-builder` skill (`setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`) for this commit.
+Use the `commit` skill (`.github/skills/commit/SKILL.md`) for this workflow.
 
-Follow it exactly:
+Follow it exactly, starting with its read-only repository audit:
 
-1. Ask me for the commit message and wait for my reply.
-2. Commit the files that are already staged (do not stage files on your own).
-3. Prepend the progression entry, including a 2-3 line Progression Summary and a 2-3 line Keylogger Report, to `CHANGELOG.md`.
-4. Commit `CHANGELOG.md` separately as `docs(changelog): record progression for <hash>`.
-5. Push both commits to `origin`.
+1. Display the complete audit and ask **"Commit these files?"**. Do not modify Git state during the audit.
+2. Wait for explicit confirmation. If confirmed, follow the skill's staged-file check and commit-message prompt.
+3. Preserve the separate progression changelog commit and existing helper workflow. Never stage arbitrary user files, expose secrets, or inspect keylogger log contents.
